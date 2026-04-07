@@ -153,7 +153,6 @@ h2 { color: white; }
 @keyframes pulse {
   50% { transform: scale(1.05); }
 }
-
 </style>
 </head>
 
@@ -189,11 +188,8 @@ h2 { color: white; }
 
     <div class="video-box"
     onclick="window.open('https://youtu.be/BumSysHWXks','_blank')">
-
-      <img src="https://img.youtube.com/vi/djhrN01u1J8/0.jpg">
-
+      <img src="https://img.youtube.com/vi/BumSysHWXks/0.jpg">
       <div class="play-btn">▶</div>
-
     </div>
 
   </div>
@@ -266,6 +262,21 @@ function mostrarTab(i) {
   document.querySelectorAll(".section").forEach((s, idx) => {
     s.classList.toggle("active", idx === i);
   });
+}
+</script>
+
+<!-- 🔥 SCRIPT VIDEO -->
+<script>
+function reproducirVideo(elemento) {
+  elemento.innerHTML = `
+    <iframe width="100%" height="200"
+      src="https://www.youtube.com/embed/BumSysHWXks?autoplay=1"
+      frameborder="0"
+      allow="autoplay; encrypted-media"
+      allowfullscreen
+      style="border-radius:10px;">
+    </iframe>
+  `;
 }
 </script>
 
