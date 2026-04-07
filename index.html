@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#00b4d8">
+
+<title>SHAS Educativo</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #1d3557, #457b9d, #a8dadc);
+  color: #1d3557;
+}
+
+.app {
+  max-width: 420px;
+  margin: auto;
+  padding: 20px;
+}
+
+/* HEADER */
+.header {
+  text-align: center;
+}
+
+.logo-wrapper {
+  background: white;
+  padding: 10px;
+  border-radius: 15px;
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
+.logo { width: 70px; }
+
+h2 { color: white; }
+
+/* TABS */
+.tabs {
+  display: flex;
+  margin-top: 20px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.tab {
+  flex: 1;
+  padding: 12px;
+  text-align: center;
+  background: rgba(255,255,255,0.3);
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.tab.active {
+  background: #00b4d8;
+  color: white;
+}
+
+/* SECCIONES */
+.section { display: none; margin-top: 20px; }
+.section.active { display: block; }
+
+/* CARD */
+.card {
+  background: white;
+  padding: 18px;
+  border-radius: 15px;
+  margin-top: 10px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* TEXTOS */
+.title {
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.desc {
+  font-size: 14px;
+  color: #555;
+}
+
+/* INPUT */
+input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  margin-top: 10px;
+  text-align: center;
+}
+
+/* BOTONES */
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 12px;
+  border-radius: 10px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.primary {
+  background: #00b4d8;
+  color: white;
+}
+
+.primary:hover {
+  background: #0096c7;
+}
+
+.secondary {
+  background: #2dc653;
+  color: white;
+}
+
+.secondary:hover {
+  background: #25a244;
+}
+
+/* MENSAJES */
+.error { color: red; margin-top: 10px; }
+.loading { margin-top: 10px; font-size: 13px; }
+
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="logo-wrapper">
+      <img src="logo.png" class="logo">
+    </div>
+    <h2>SHAS Educativo</h2>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <div class="tab active" onclick="mostrarTab(0)">Unidades</div>
+    <div class="tab" onclick="mostrarTab(1)">Docentes</div>
+    <div class="tab" onclick="mostrarTab(2)">Institucional</div>
+  </div>
+
+  <!-- ===================== -->
+  <!-- UNIDADES -->
+  <!-- ===================== -->
+  <div class="section active" id="tab0">
+
+    <div class="card">
+      <div class="title">🏫 Acceso para Unidades Educativas / Administradores</div>
+      <div class="desc">
+        Ingrese el código y contraseña asignados a su unidad educativa para acceder a sus archivos:
+        cuaderno pedagógico y centralizadores.
+      </div>
+
+      <input type="text" id="codigo" placeholder="Código (Ej: UE001)">
+      <input type="password" id="password" placeholder="Contraseña">
+
+      <button class="primary" onclick="acceder()">Ingresar</button>
+
+      <div class="loading" id="loading"></div>
+      <div class="error" id="error"></div>
+    </div>
+
+  </div>
+
+  <!-- ===================== -->
+  <!-- DOCENTES -->
+  <!-- ===================== -->
+  <div class="section" id="tab1">
+
+    <div class="card">
+      <div class="title">👨‍🏫 Recursos para Docentes</div>
+      <div class="desc">
+        Acceda a videos tutoriales, guías y materiales de apoyo para el uso del sistema SHAS.
+        Próximamente se incluirán modelos de documentos y otros recursos educativos.
+      </div>
+
+      <button class="secondary" onclick="abrir(recursosDocentes)">
+        Ver Recursos Docentes
+      </button>
+    </div>
+
+  </div>
+
+  <!-- ===================== -->
+  <!-- INSTITUCIONAL -->
+  <!-- ===================== -->
+  <div class="section" id="tab2">
+
+    <div class="card">
+      <div class="title">🏢 Recursos Institucionales</div>
+      <div class="desc">
+        Material general para todas las unidades educativas:
+        videos para administradores, prelibretas y documentos institucionales
+        que no requieren acceso individual.
+      </div>
+
+      <button class="secondary" onclick="abrir(recursosInstitucionales)">
+        Ver Recursos Institucionales
+      </button>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+const API_URL = "https://opensheet.elk.sh/1kA1gkPdBhhBkDNPksy9fmiH5cmjUOaxZjg0M9kxS3Rk/Hoja1";
+
+const recursosDocentes = "https://drive.google.com/drive/folders/1p7xA9Z-5rsjooDhV60GCL3R8AliX7hVq?usp=sharing";
+const recursosInstitucionales = "https://drive.google.com/drive/folders/1SxRgJhBTxFBmyxCdJUvT_XgangVJRiVn?usp=sharing";
+
+let unidades = [];
+
+async function cargarDatos() {
+  try {
+    document.getElementById("loading").textContent = "Cargando datos...";
+    const res = await fetch(API_URL);
+    unidades = await res.json();
+    document.getElementById("loading").textContent = "";
+  } catch {
+    document.getElementById("error").textContent = "Error de conexión";
+  }
+}
+
+async function acceder() {
+  const codigo = document.getElementById("codigo").value.toUpperCase().trim();
+  const password = document.getElementById("password").value.trim();
+  const error = document.getElementById("error");
+
+  error.textContent = "";
+
+  if (!codigo || !password) {
+    error.textContent = "Ingrese código y contraseña";
+    return;
+  }
+
+  if (unidades.length === 0) await cargarDatos();
+
+  const unidad = unidades.find(u => u.CODIGO === codigo && u.PASSWORD === password);
+
+  if (unidad) {
+    window.location.href = unidad.LINK;
+  } else {
+    error.textContent = "Datos incorrectos";
+  }
+}
+
+/* ENTER PARA INGRESAR */
+document.addEventListener("keypress", function(e) {
+  if (e.key === "Enter") acceder();
+});
+
+function abrir(link) {
+  window.open(link, "_blank");
+}
+
+function mostrarTab(i) {
+  document.querySelectorAll(".tab").forEach((t, idx) => {
+    t.classList.toggle("active", idx === i);
+  });
+
+  document.querySelectorAll(".section").forEach((s, idx) => {
+    s.classList.toggle("active", idx === i);
+  });
+}
+
+cargarDatos();
+
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js")
+    .then(() => console.log("SW registrado"))
+    .catch(err => console.error("SW error:", err));
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "SHAS Educativo",
+  "short_name": "SHAS",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#1d3557",
+  "theme_color": "#00b4d8",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
