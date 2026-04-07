@@ -16,7 +16,6 @@ body {
   margin: 0;
   font-family: 'Segoe UI', sans-serif;
   background: linear-gradient(135deg, #1d3557, #457b9d, #a8dadc);
-  color: #1d3557;
 }
 
 .app {
@@ -26,16 +25,13 @@ body {
 }
 
 /* HEADER */
-.header {
-  text-align: center;
-}
+.header { text-align: center; }
 
 .logo-wrapper {
   background: white;
   padding: 10px;
   border-radius: 15px;
   display: inline-block;
-  margin-bottom: 10px;
 }
 
 .logo { width: 70px; }
@@ -56,7 +52,7 @@ h2 { color: white; }
   text-align: center;
   background: rgba(255,255,255,0.3);
   cursor: pointer;
-  font-weight: 500;
+  transition: 0.3s;
 }
 
 .tab.active {
@@ -73,64 +69,90 @@ h2 { color: white; }
   background: white;
   padding: 18px;
   border-radius: 15px;
-  margin-top: 10px;
+  margin-top: 12px;
   box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  animation: fadeUp 0.4s ease;
 }
 
-/* TEXTOS */
-.title {
-  font-weight: bold;
-  margin-bottom: 5px;
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-.desc {
-  font-size: 14px;
-  color: #555;
+.title { font-weight: bold; }
+.desc { font-size: 14px; color: #555; }
+
+/* VIDEO */
+.video-box {
+  position: relative;
+  cursor: pointer;
 }
 
-/* INPUT */
-input {
+.video-box img {
   width: 100%;
-  padding: 12px;
   border-radius: 10px;
-  border: 1px solid #ccc;
-  margin-top: 10px;
-  text-align: center;
 }
 
-/* BOTONES */
-button {
+.play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(255,0,0,0.9);
+  color: white;
+  padding: 14px 20px;
+  border-radius: 50%;
+  font-size: 20px;
+}
+
+/* IMAGENES */
+.img {
+  width: 100%;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+/* BOTONES PRO */
+.btn {
   width: 100%;
   padding: 12px;
   margin-top: 12px;
-  border-radius: 10px;
   border: none;
-  font-weight: bold;
-  cursor: pointer;
-  transition: 0.2s;
-}
-
-.primary {
+  border-radius: 10px;
   background: #00b4d8;
   color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
 }
 
-.primary:hover {
+.btn:hover {
   background: #0096c7;
+  transform: scale(1.02);
 }
 
-.secondary {
-  background: #2dc653;
+/* WHATSAPP */
+.whatsapp-float {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #25D366;
   color: white;
+  padding: 12px 18px;
+  border-radius: 30px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  animation: pulse 1.5s infinite;
 }
 
-.secondary:hover {
-  background: #25a244;
+@keyframes pulse {
+  50% { transform: scale(1.05); }
 }
-
-/* MENSAJES */
-.error { color: red; margin-top: 10px; }
-.loading { margin-top: 10px; font-size: 13px; }
 
 </style>
 </head>
@@ -139,133 +161,99 @@ button {
 
 <div class="app">
 
-  <!-- HEADER -->
-  <div class="header">
-    <div class="logo-wrapper">
-      <img src="logo.png" class="logo">
+<div class="header">
+  <div class="logo-wrapper">
+    <img src="logo.png" class="logo">
+  </div>
+  <h2>SHAS Educativo</h2>
+</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="mostrarTab(0)">Inicio</div>
+  <div class="tab" onclick="mostrarTab(1)">Docentes</div>
+  <div class="tab" onclick="mostrarTab(2)">Institucional</div>
+</div>
+
+<!-- INICIO -->
+<div class="section active" id="tab0">
+
+  <div class="card">
+    <div class="title">🚀 Sistema Educativo Digital</div>
+    <div class="desc">
+      Optimiza, organiza y centraliza el trabajo docente con herramientas digitales profesionales.
     </div>
-    <h2>SHAS Educativo</h2>
   </div>
 
-  <!-- TABS -->
-  <div class="tabs">
-    <div class="tab active" onclick="mostrarTab(0)">Unidades</div>
-    <div class="tab" onclick="mostrarTab(1)">Docentes</div>
-    <div class="tab" onclick="mostrarTab(2)">Institucional</div>
-  </div>
+  <div class="card">
+    <div class="title">🎥 Video Informativo</div>
 
-  <!-- ===================== -->
-  <!-- UNIDADES -->
-  <!-- ===================== -->
-  <div class="section active" id="tab0">
+    <div class="video-box"
+    onclick="window.open('https://youtu.be/BumSysHWXks','_blank')">
 
-    <div class="card">
-      <div class="title">🏫 Acceso para Unidades Educativas / Administradores</div>
-      <div class="desc">
-        Ingrese el código y contraseña asignados a su unidad educativa para acceder a sus archivos:
-        cuaderno pedagógico y centralizadores.
-      </div>
+      <img src="https://img.youtube.com/vi/djhrN01u1J8/0.jpg">
 
-      <input type="text" id="codigo" placeholder="Código (Ej: UE001)">
-      <input type="password" id="password" placeholder="Contraseña">
+      <div class="play-btn">▶</div>
 
-      <button class="primary" onclick="acceder()">Ingresar</button>
-
-      <div class="loading" id="loading"></div>
-      <div class="error" id="error"></div>
-    </div>
-
-  </div>
-
-  <!-- ===================== -->
-  <!-- DOCENTES -->
-  <!-- ===================== -->
-  <div class="section" id="tab1">
-
-    <div class="card">
-      <div class="title">👨‍🏫 Recursos para Docentes</div>
-      <div class="desc">
-        Acceda a videos tutoriales, guías y materiales de apoyo para el uso del sistema SHAS.
-        Próximamente se incluirán modelos de documentos y otros recursos educativos.
-      </div>
-
-      <button class="secondary" onclick="abrir(recursosDocentes)">
-        Ver Recursos Docentes
-      </button>
     </div>
 
   </div>
 
-  <!-- ===================== -->
-  <!-- INSTITUCIONAL -->
-  <!-- ===================== -->
-  <div class="section" id="tab2">
+  <div class="card">
+    <div class="title">💰 Costos</div>
+    <img src="costos.jpg" class="img">
+  </div>
 
-    <div class="card">
-      <div class="title">🏢 Recursos Institucionales</div>
-      <div class="desc">
-        Material general para todas las unidades educativas:
-        videos para administradores, prelibretas y documentos institucionales
-        que no requieren acceso individual.
-      </div>
+  <div class="card">
+    <div class="title">📋 Proceso</div>
+    <img src="requisitos.jpg" class="img">
+  </div>
 
-      <button class="secondary" onclick="abrir(recursosInstitucionales)">
-        Ver Recursos Institucionales
-      </button>
-    </div>
-
+  <div class="card">
+    <div class="title">⏰ Horarios</div>
+    <img src="horarios.jpg" class="img">
   </div>
 
 </div>
 
+<!-- DOCENTES -->
+<div class="section" id="tab1">
+  <div class="card">
+    <div class="title">👨‍🏫 Recursos para Docentes</div>
+    <div class="desc">
+      Acceda a videos tutoriales, guías completas y materiales de apoyo para el uso del sistema SHAS.
+      Próximamente se incluirán modelos de documentos pedagógicos.
+    </div>
+
+    <button class="btn"
+    onclick="abrir('https://drive.google.com/drive/folders/1p7xA9Z-5rsjooDhV60GCL3R8AliX7hVq?usp=sharing')">
+      📂 Ver Recursos Docentes
+    </button>
+  </div>
+</div>
+
+<!-- INSTITUCIONAL -->
+<div class="section" id="tab2">
+  <div class="card">
+    <div class="title">🏢 Recursos Institucionales</div>
+    <div class="desc">
+      Material general para unidades educativas: videos, prelibretas y documentos institucionales.
+    </div>
+
+    <button class="btn"
+    onclick="abrir('https://drive.google.com/drive/folders/1SxRgJhBTxFBmyxCdJUvT_XgangVJRiVn?usp=sharing')">
+      📂 Ver Recursos Institucionales
+    </button>
+  </div>
+</div>
+
+</div>
+
+<div class="whatsapp-float"
+onclick="window.open('https://wa.me/59179595277?text=Hola%20quiero%20información%20del%20sistema%20SHAS','_blank')">
+  💬 Contáctame
+</div>
+
 <script>
-
-const API_URL = "https://opensheet.elk.sh/1kA1gkPdBhhBkDNPksy9fmiH5cmjUOaxZjg0M9kxS3Rk/Hoja1";
-
-const recursosDocentes = "https://drive.google.com/drive/folders/1p7xA9Z-5rsjooDhV60GCL3R8AliX7hVq?usp=sharing";
-const recursosInstitucionales = "https://drive.google.com/drive/folders/1SxRgJhBTxFBmyxCdJUvT_XgangVJRiVn?usp=sharing";
-
-let unidades = [];
-
-async function cargarDatos() {
-  try {
-    document.getElementById("loading").textContent = "Cargando datos...";
-    const res = await fetch(API_URL);
-    unidades = await res.json();
-    document.getElementById("loading").textContent = "";
-  } catch {
-    document.getElementById("error").textContent = "Error de conexión";
-  }
-}
-
-async function acceder() {
-  const codigo = document.getElementById("codigo").value.toUpperCase().trim();
-  const password = document.getElementById("password").value.trim();
-  const error = document.getElementById("error");
-
-  error.textContent = "";
-
-  if (!codigo || !password) {
-    error.textContent = "Ingrese código y contraseña";
-    return;
-  }
-
-  if (unidades.length === 0) await cargarDatos();
-
-  const unidad = unidades.find(u => u.CODIGO === codigo && u.PASSWORD === password);
-
-  if (unidad) {
-    window.location.href = unidad.LINK;
-  } else {
-    error.textContent = "Datos incorrectos";
-  }
-}
-
-/* ENTER PARA INGRESAR */
-document.addEventListener("keypress", function(e) {
-  if (e.key === "Enter") acceder();
-});
-
 function abrir(link) {
   window.open(link, "_blank");
 }
@@ -279,16 +267,11 @@ function mostrarTab(i) {
     s.classList.toggle("active", idx === i);
   });
 }
-
-cargarDatos();
-
 </script>
 
 <script>
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("sw.js")
-    .then(() => console.log("SW registrado"))
-    .catch(err => console.error("SW error:", err));
+  navigator.serviceWorker.register("sw.js");
 }
 </script>
 
