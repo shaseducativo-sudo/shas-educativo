@@ -1,4 +1,4 @@
-const CACHE_NAME = "shas-app-v1";
+const CACHE_NAME = "shas-app-v2";
 
 self.addEventListener("install", e => {
   e.waitUntil(
